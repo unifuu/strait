@@ -1,0 +1,141 @@
+{{- define "main" }}
+<div class="home-page">
+  {{ $bookPages := where site.RegularPages "Section" "books" }}
+  {{ $readingBooks := slice }}
+  {{ $finishedBooks := slice }}
+  {{ range $bookPages }}
+    {{ $book := . }}
+    {{ $params := .Params }}
+    {{ if not $params.is_reading }}
+      {{ range .Translations }}
+        {{ if eq .Lang "en" }}
+          {{ $params = merge .Params $params }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+
+    {{ if $params.is_reading }}
+      {{ $readingBooks = $readingBooks | append (dict "page" $book "params" $params) }}
+    {{ else if $params.dates }}
+      {{ range $params.dates }}
+        {{ $date := time . }}
+        {{ if gt $date (time "0002-01-01") }}
+          {{ $finishedBooks = $finishedBooks | append (dict "page" $book "params" $params "date" $date) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ $readingBooks = sort $readingBooks "page.Title" }}
+  {{ $readingBooks = first 5 $readingBooks }}
+  {{ $recentReadLimit := sub 5 (len $readingBooks) }}
+  {{ $recentReadBooks := slice }}
+  {{ $seenBooks := newScratch }}
+  {{ range sort $finishedBooks "date" "desc" }}
+    {{ $key := .page.RelPermalink }}
+    {{ if and (lt (len $recentReadBooks) $recentReadLimit) (not ($seenBooks.Get $key)) }}
+      {{ $recentReadBooks = $recentReadBooks | append . }}
+      {{ $seenBooks.Set $key true }}
+    {{ end }}
+  {{ end }}
+  {{ $mobileBookList := first 4 $readingBooks }}
+  {{ $mobileRecentReadLimit := sub 4 (len $mobileBookList) }}
+  {{ if gt $mobileRecentReadLimit 0 }}
+    {{ range first $mobileRecentReadLimit $recentReadBooks }}
+      {{ $mobileBookList = $mobileBookList | append . }}
+    {{ end }}
+  {{ end }}
+
+  <div class="home-content-grid">
+  <section class="home-section home-books" aria-labelledby="books-title">
+    <h2 id="books-title">Books</h2>
+    {{ if gt (len $mobileBookList) 0 }}
+    <ul class="home-book-list home-book-list--mobile">
+      {{ range $mobileBookList }}
+      {{ $book := .page }}
+      {{ $params := .params }}
+      <li class="home-book-item">
+        <a class="home-book-link" href="{{ $book.RelPermalink }}" aria-label="{{ $book.Title }}">
+          {{ with $params.cover.image }}
+          <img class="home-book-cover" src="{{ . }}" alt="Cover of {{ $book.Title }}" loading="lazy">
+          {{ end }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    <h3>Currently Reading</h3>
+    {{ if gt (len $readingBooks) 0 }}
+    <ul class="home-book-list home-book-list--reading">
+      {{ range $readingBooks }}
+      {{ $book := .page }}
+      {{ $params := .params }}
+      <li class="home-book-item">
+        <a class="home-book-link" href="{{ $book.RelPermalink }}">
+          {{ with $params.cover.image }}
+          <img class="home-book-cover" src="{{ . }}" alt="Cover of {{ $book.Title }}" loading="lazy">
+          {{ end }}
+          <span class="home-book-details">
+            <strong>{{ $book.Title }}</strong>
+            {{ with $params.author }}<span class="home-book-author">{{ . }}</span>{{ end }}
+          </span>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}
+    <p class="home-empty">No books currently in progress.</p>
+    {{ end }}
+
+    <h3>Recently Read</h3>
+    {{ if gt (len $recentReadBooks) 0 }}
+    <ul class="home-book-list home-book-list--recent">
+      {{ range $recentReadBooks }}
+      {{ $book := .page }}
+      {{ $params := .params }}
+      <li class="home-book-item">
+        <a class="home-book-link" href="{{ $book.RelPermalink }}">
+          {{ with $params.cover.image }}
+          <img class="home-book-cover" src="{{ . }}" alt="Cover of {{ $book.Title }}" loading="lazy">
+          {{ end }}
+          <span class="home-book-details">
+            <strong>{{ $book.Title }}</strong>
+            {{ with $params.author }}<span class="home-book-author">{{ . }}</span>{{ end }}
+          </span>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    {{ else }}
+    <p class="home-empty">No completed books yet.</p>
+    {{ end }}
+  </section>
+
+  {{ $recentPosts := where site.RegularPages "Section" "posts" }}
+  {{ $recentPosts = where $recentPosts "Params.hiddenInHomeList" "!=" "true" }}
+  {{ $recentPosts = sort $recentPosts "Date" "desc" }}
+  <section class="home-section home-recent-posts" aria-labelledby="recent-posts-title">
+    <h2 id="recent-posts-title">Recent Posts</h2>
+    {{ if gt (len $recentPosts) 0 }}
+    {{ range first 3 $recentPosts }}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h3>{{ .Title }}</h3>
+      </header>
+      {{ with .Params.desc }}
+      <div class="entry-content">{{ . | markdownify }}</div>
+      {{ end }}
+      {{ if not (.Param "hideMeta") }}
+      <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+      {{ end }}
+      <a class="entry-link" aria-label="Read {{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
+    </article>
+    {{ end }}
+    <a class="home-all-posts" href="{{ "/posts/" | relURL }}">View all posts</a>
+    {{ else }}
+    <p class="home-empty">No posts yet.</p>
+    {{ end }}
+  </section>
+  </div>
+</div>
+{{- end }}

@@ -1,0 +1,56 @@
+/* =========================================================
+   Book Detail Page — Header Meta
+   ========================================================= */
+
+.books-list-container .game-card-content {
+  display: grid;
+  grid-template-rows: 14rem 2.4em 2.4em 2.4em;
+  gap: 0.25rem;
+}
+
+.books-list-container .game-cover-wrapper {
+  height: 14rem;
+}
+
+.books-list-container .game-cover-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.books-list-container .game-title,
+.books-list-container .game-origin,
+.books-list-container .game-finished {
+  min-height: 0;
+  margin: 0;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.books-list-container .game-title,
+.books-list-container .game-origin,
+.books-list-container .game-finished {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.book-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.book-origin {
+  font-size: 1.1em; /* slightly larger so the flag emoji feels balanced */
+}
+
+.book-author {
+  font-weight: 500;
+}
+
+.book-year {
+  opacity: 0.8;
+}
