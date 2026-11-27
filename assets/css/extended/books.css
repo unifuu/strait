@@ -54,3 +54,7 @@
 .book-year {
   opacity: 0.8;
 }
+
+.game-meta-separator {
+  margin: 0 0.35em;
+}

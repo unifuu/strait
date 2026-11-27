@@ -49,7 +49,10 @@
     {{- end }} {{- end -}} {{- if not (.Param "hideMeta") }}
     <div class="post-meta">
       {{- if .Params.author -}}
-        {{- /* Book: suppress all meta — title speaks for itself */ -}}
+      <div class="book-meta">
+        <span class="book-author">{{ .Params.author }}</span>
+        {{- with .Params.year }}<span class="game-meta-separator">·</span><span class="book-year">{{ . }}</span>{{ end }}
+      </div>
       {{- else -}}
       {{- /* English Meta */ -}}
       <div id="post-meta-en" style="display: inline">
