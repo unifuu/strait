@@ -254,31 +254,8 @@
         </div>
       </summary>
 
-      {{ $months := newScratch }}
-      {{ $monthList := slice }}
-      {{ range $yearBooks }}
-        {{ $month := .displayDate.Format "2006-01" }}
-        {{ $monthBooks := $months.Get $month }}
-        {{ if not $monthBooks }}
-          {{ $months.Set $month (slice .) }}
-          {{ $monthList = $monthList | append $month }}
-        {{ else }}
-          {{ $monthBooks = $monthBooks | append . }}
-          {{ $months.Set $month $monthBooks }}
-        {{ end }}
-      {{ end }}
-      {{ $monthList = sort $monthList "value" "desc" }}
-
-      {{ range $monthList }}
-      {{ $monthBooks := $months.Get . }}
-      <details class="games-month-block" open>
-        <summary class="games-month-header">
-          <span class="games-month-title">{{ range first 1 $monthBooks }}{{ .displayDate.Format "January" }}{{ end }}</span>
-          <span class="games-month-count">· {{ i18n "books_count" (dict "Count" (len $monthBooks)) | default (printf "%d books" (len $monthBooks)) }}</span>
-        </summary>
-
       <div class="game-grid">
-        {{ range sort $monthBooks "displayDate" "desc" }}
+        {{ range sort $yearBooks "displayDate" "desc" }}
         {{- $book := .page -}}
         {{- $params := .params -}}
         {{- $currentDate := .displayDate -}}
@@ -404,8 +381,6 @@
         {{ if $cardsClickable }}</a>{{ end }}
         {{ end }}
       </div>
-      </details>
-      {{ end }}
     </details>
     {{ end }}
   </div>
