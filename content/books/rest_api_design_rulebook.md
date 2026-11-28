@@ -14,9 +14,10 @@ tags:
 
 ## Chapters
 
-- [x] 1. Identifier Design with URIs
-- [x] 2. Interaction Design with HTTP
-- [x] 3. Metadata Design
-- [ ] 4. Representation Design
-- [ ] 5. Client Concerns
-- [ ] 6. Final Thoughts
+- [x] 1. Introduction
+- [x] 2. Identifier Design with URIs
+- [x] 3. Interaction Design with HTTP
+- [x] 4. Metadata Design
+- [x] 5. Representation Design
+- [ ] 6. Client Concerns
+- [ ] 7. Final Thoughts
