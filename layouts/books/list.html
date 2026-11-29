@@ -177,7 +177,6 @@
                 data-filter-value="{{ . | lower }}">{{ . }}</span>{{ end }}
               {{ with $params.author }}<span class="game-developer" data-filter-type="author"
                 data-filter-value="{{ . | lower }}">{{ . }}</span>{{ end }}
-              {{ if and $params.author $params.year }}<span class="game-meta-separator">·</span><span class="game-year">{{ $params.year }}</span>{{ end }}
             </p>
             {{ end }}
           </div>
@@ -371,7 +370,6 @@
                 data-filter-value="{{ . | lower }}">{{ . }}</span>{{ end }}
               {{ with $params.author }}<span class="game-developer" data-filter-type="author"
                 data-filter-value="{{ . | lower }}">{{ . }}</span>{{ end }}
-              {{ if and $params.author $params.year }}<span class="game-meta-separator">·</span><span class="game-year">{{ $params.year }}</span>{{ end }}
             </p>
             {{ end }}
 

@@ -51,7 +51,6 @@
       {{- if .Params.author -}}
       <div class="book-meta">
         <span class="book-author">{{ .Params.author }}</span>
-        {{- with .Params.year }}<span class="game-meta-separator">·</span><span class="book-year">{{ . }}</span>{{ end }}
       </div>
       {{- else -}}
       {{- /* English Meta */ -}}
