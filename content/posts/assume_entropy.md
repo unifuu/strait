@@ -13,7 +13,9 @@ tags:
 
 ## Core Idea
 
-Entropy applies to everyday life. Everything you build or care about (health, relationships, business, skills, beliefs, even your own systems) decays unless you keep putting energy into it. This isn't a personal failing, so don't act surprised or ashamed when things slip.
+- Entropy applies to everyday life.
+- Everything you build or care about (health, relationships, business, skills, beliefs, even your own systems) decays unless you keep putting energy into it.
+- This isn't a personal failing, so don't act surprised or ashamed when things slip.
 
 ## Main Points
 
@@ -34,14 +36,14 @@ Entropy applies to everyday life. Everything you build or care about (health, re
 
 ## Key Takeaways
 
-- **何かを増やすと維持コストがかかる。** だからミニマリズムを保ち、資源の消耗を最小限に抑える。
-	- 資源とは、時間、金銭、エネルギー、空間のこと。
-	- 維持すべきものを全部書き出し、本当に必要なものだけを残す。それ以外は「手放すリスト」に入れて手放す。
-- **やる気ではなく仕組みに頼る。** チェックリストやスケジュールのほうが、意志力より頼りになる。
-	- Apple Calendar, Apple Reminder, Obsidian.
-- **維持作業を「見える化」する**。見えないものは忘れてしまう。
-	- 維持作業をすべてリストに書き出す。
-	- カレンダーアプリに繰り返し予定として登録する。
-- **派手な成果より継続。**「ときどき最高」より「いつも平凡」のほうが勝つ。
-	- スケジュール化と習慣化。
-- **始める前に「1年後に失敗した」と仮定して、その原因を先に書き出す**。 (TDDと似た「先に考える」発想。ただしTDDは成功条件、プレモーテムは失敗原因を先に決める)
+- **何かを増やせば、維持コストがかかる。** ミニマリズムを意識し、資源の消耗を最小限に抑える。
+    - 資源とは、時間・金銭・エネルギー・空間のこと。
+    - 維持すべきものをすべて書き出し、本当に必要なものだけを残す。
+- **やる気ではなく、仕組みに頼る。** チェックリストやスケジュールのほうが、意志力よりも頼りになる。
+    - 行動の手順を明確にし、手順書としてまとめる。
+    - よく直面する問題や状況に対して、あらかじめ対応パターンを用意しておく。
+- **維持作業を可視化する。** 目に見えないものは忘れやすい。
+    - ObsidianのDaily Noteに、維持すべき作業をチェックリストとして記載する。
+- **派手な成果よりも継続を重視する。**「ときどき最高」よりも「いつも平凡」のほうが、長期的には大きな成果につながる。
+    - 毎日の行動をあらかじめAppleカレンダーに登録する。
+    - できる限り毎日、同じ時間帯に同じ作業を行い、習慣化する。
