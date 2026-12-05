@@ -100,19 +100,15 @@ menu:
       name: Posts
       url: /posts/
       weight: 10
-    - identifier: books
-      name: Books
-      url: /books/
-      weight: 20
     - identifier: tags
       name: Tags
       url: /tags/
-      weight: 30
+      weight: 20
     - identifier: search
       name: Search
       url: /search/
-      weight: 40
+      weight: 30
     - identifier: github
       name: GitHub
       url: https://github.com/unifuu
-      weight: 50
+      weight: 40

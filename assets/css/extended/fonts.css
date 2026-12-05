@@ -17,6 +17,35 @@ body {
   line-height: 1.75;
 }
 
+.post-content:lang(ja) {
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif;
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  line-break: strict;
+  word-break: normal;
+}
+
+.post-content:lang(ja) h1 {
+  font-size: 1.8rem;
+  line-height: 1.45;
+}
+
+.post-content:lang(ja) h2 {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.post-content:lang(ja) h3 {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.post-content:lang(ja) h4 {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
 .post-content:lang(ch) {
   font-size: 1.0rem;
 }
