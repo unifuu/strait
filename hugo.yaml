@@ -42,7 +42,7 @@ params:
     - name: github
       url: https://github.com/unifuu
     - name: x
-      url: https://x.com/cefjks
+      url: https://x.com/unifuu_dev
 
   footer:
     hideCopyright: true
@@ -106,11 +106,15 @@ menu:
       name: Posts
       url: /posts/
       weight: 10
-    - identifier: tags
-      name: Tags
-      url: /tags/
+    - identifier: books
+      name: Books
+      url: /books/
       weight: 20
     - identifier: search
       name: Search
       url: /search/
       weight: 30
+    - identifier: tags
+      name: Tags
+      url: /tags/
+      weight: 40
