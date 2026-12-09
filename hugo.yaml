@@ -38,6 +38,12 @@ params:
   games:
     cardsClickable: false
 
+  socialIcons:
+    - name: github
+      url: https://github.com/unifuu
+    - name: x
+      url: https://x.com/cefjks
+
   footer:
     hideCopyright: true
 
@@ -108,7 +114,3 @@ menu:
       name: Search
       url: /search/
       weight: 30
-    - identifier: github
-      name: GitHub
-      url: https://github.com/unifuu
-      weight: 40

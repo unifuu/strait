@@ -3,10 +3,7 @@ title: Assume Entropy
 desc: Notes on "Assume Entropy."...
 date: 2026-11-25
 tags:
-  - minimalism
-  - habits
-  - productivity
-  - mindset
+  - notes
 ---
 
 > 🔗 [Assume Entropy.](https://x.com/jawestenberg/article/2124973478927642760)

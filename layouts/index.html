@@ -1,5 +1,6 @@
 {{- define "main" }}
 <div class="home-page">
+  {{ partial "social_icons.html" }}
   {{ $recentPosts := where site.RegularPages "Section" "posts" }}
   {{ $recentPosts = where $recentPosts "Params.hiddenInHomeList" "!=" "true" }}
   {{ $recentPosts = sort $recentPosts "Date" "desc" }}
