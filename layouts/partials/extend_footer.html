@@ -1,0 +1,35 @@
+<script>
+  document.querySelectorAll('.post-content').forEach((content) => {
+    const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeValue.includes('[[') && !node.parentElement?.closest('code, pre, script, style')) {
+        textNodes.push(node);
+      }
+    }
+
+    textNodes.forEach((node) => {
+      const text = node.nodeValue;
+      const pattern = /\[\[([^\]]+)\]\]/g;
+      const fragment = document.createDocumentFragment();
+      let lastIndex = 0;
+      let match;
+
+      while ((match = pattern.exec(text)) !== null) {
+        fragment.append(document.createTextNode(text.slice(lastIndex, match.index)));
+        const emphasis = document.createElement('span');
+        emphasis.className = 'bracket-emphasis';
+        emphasis.textContent = match[1];
+        fragment.append(emphasis);
+        lastIndex = pattern.lastIndex;
+      }
+
+      if (lastIndex === 0) return;
+
+      fragment.append(document.createTextNode(text.slice(lastIndex)));
+      node.replaceWith(fragment);
+    });
+  });
+</script>
